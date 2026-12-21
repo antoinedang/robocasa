@@ -99,6 +99,46 @@ OBJ_CATEGORIES = dict(
             ],
         ),
     ),
+    # plate/pan: containers requested directly by PnPCounterToMicrowave / PnPCounterToStove
+    # (copied unchanged from kitchen_objects.py so those tasks can build on the trimmed set)
+    plate=dict(
+        types=("receptacle"),
+        graspable=False,
+        washable=True,
+        microwavable=True,
+        cookable=False,
+        freezable=False,
+        aigen=dict(
+            scale=1.65,
+        ),
+        objaverse=dict(
+            scale=1.35,
+            exclude=[
+                "plate_6",  # causing error: faces of mesh have inconsistent orientation.
+            ],
+        ),
+    ),
+    pan=dict(
+        types=("receptacle"),
+        graspable=True,
+        washable=True,
+        microwavable=False,
+        cookable=False,
+        freezable=False,
+        aigen=dict(
+            scale=2.25,
+        ),
+        objaverse=dict(
+            scale=1.70,
+            exclude=[
+                "pan_16",  # causing error. faces of mesh have inconsistent orientation,
+                "pan_0",
+                "pan_12",
+                "pan_17",
+                "pan_22",  # these are technically what we consider "pots"
+            ],
+        ),
+    ),
     bell_pepper=dict(
         types=("vegetable"),
         graspable=True,
