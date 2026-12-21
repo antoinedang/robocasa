@@ -573,7 +573,9 @@ OBJ_GROUPS["in_container"] = get_cats_by_type(
 )
 
 # custom groups
-OBJ_GROUPS["container"] = ["bowl"]
+# plate (as in kitchen_objects.py): the scaled-up bowl does not fit the 0.30x0.30 counter region that
+# PnPCounterToMicrowave/Stove use for the target's container, so placement never succeeds.
+OBJ_GROUPS["container"] = ["plate"]
 OBJ_GROUPS["kettle"] = ["kettle_electric", "kettle_non_electric"]
 OBJ_GROUPS["cookware"] = ["pan", "pot", "kettle_non_electric"]
 OBJ_GROUPS["pots_and_pans"] = ["pan", "pot"]
