@@ -99,6 +99,46 @@ OBJ_CATEGORIES = dict(
             ],
         ),
     ),
+    # plate/pan: containers requested directly by PnPCounterToMicrowave / PnPCounterToStove
+    # (copied unchanged from kitchen_objects.py so those tasks can build on the trimmed set)
+    plate=dict(
+        types=("receptacle"),
+        graspable=False,
+        washable=True,
+        microwavable=True,
+        cookable=False,
+        freezable=False,
+        aigen=dict(
+            scale=1.65,
+        ),
+        objaverse=dict(
+            scale=1.35,
+            exclude=[
+                "plate_6",  # causing error: faces of mesh have inconsistent orientation.
+            ],
+        ),
+    ),
+    pan=dict(
+        types=("receptacle"),
+        graspable=True,
+        washable=True,
+        microwavable=False,
+        cookable=False,
+        freezable=False,
+        aigen=dict(
+            scale=2.25,
+        ),
+        objaverse=dict(
+            scale=1.70,
+            exclude=[
+                "pan_16",  # causing error. faces of mesh have inconsistent orientation,
+                "pan_0",
+                "pan_12",
+                "pan_17",
+                "pan_22",  # these are technically what we consider "pots"
+            ],
+        ),
+    ),
     bell_pepper=dict(
         types=("vegetable"),
         graspable=True,
@@ -533,7 +573,9 @@ OBJ_GROUPS["in_container"] = get_cats_by_type(
 )
 
 # custom groups
-OBJ_GROUPS["container"] = ["bowl"]
+# plate (as in kitchen_objects.py): the scaled-up bowl does not fit the 0.30x0.30 counter region that
+# PnPCounterToMicrowave/Stove use for the target's container, so placement never succeeds.
+OBJ_GROUPS["container"] = ["plate"]
 OBJ_GROUPS["kettle"] = ["kettle_electric", "kettle_non_electric"]
 OBJ_GROUPS["cookware"] = ["pan", "pot", "kettle_non_electric"]
 OBJ_GROUPS["pots_and_pans"] = ["pan", "pot"]

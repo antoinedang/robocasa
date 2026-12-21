@@ -79,6 +79,9 @@ def get_layout_path(layout_id):
         layout_name = layout_int_to_name[layout_id]
     elif isinstance(layout_id, LayoutType):
         layout_name = layout_id.name.lower()
+    elif isinstance(layout_id, str):
+        # layout file stem, e.g. "G_shaped_large" (covers layouts without a LayoutType entry)
+        layout_name = layout_id
     else:
         raise ValueError
 

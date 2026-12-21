@@ -76,3 +76,5 @@ def convert_xml(xml_str):
                 elem.set(attr, value.replace("mount", "fixed_base", 1))
             elif value.startswith("gripper"):
                 elem.set(attr, update_gripper_name(value))
+
+    return ET.tostring(root, encoding="utf8").decode("utf8")

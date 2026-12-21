@@ -33,6 +33,7 @@ def create_env(
     layout_and_style_ids=None,
     layout_ids=None,
     style_ids=None,
+    gripper_types="default",
 ):
     controller_config = load_composite_controller_config(
         controller=None,
@@ -48,6 +49,7 @@ def create_env(
     env_kwargs = dict(
         env_name=env_name,
         robots=robots,
+        gripper_types=gripper_types,
         controller_configs=controller_config,
         camera_names=camera_names,
         camera_widths=camera_widths,
